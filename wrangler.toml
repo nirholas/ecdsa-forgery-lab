@@ -1,0 +1,12 @@
+name = "forge-satoshi-genesis-signature"
+compatibility_date = "2026-12-01"
+
+# Vite builds the static site to dist/ and Cloudflare serves it as static
+# assets. The Worker runs only for the page URL, to answer AI agents that send
+# Accept: text/markdown with the markdown twin of the page.
+main = "worker/index.js"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/", "/index.html"]

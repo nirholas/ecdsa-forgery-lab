@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>%SITE_TITLE%</title>
+		<meta name="description" content="%SITE_DESCRIPTION%" />
+		<meta name="keywords" content="%SITE_KEYWORDS%" />
+		<meta name="author" content="%SITE_AUTHOR%" />
+		<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+		<link rel="canonical" href="%SITE_URL%/" />
+		<meta name="theme-color" content="#0a0a0a" />
+		<meta name="color-scheme" content="dark" />
+		<meta name="application-name" content="%SITE_NAME%" />
+		<meta name="apple-mobile-web-app-title" content="%SITE_NAME%" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="%SITE_NAME%" />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:url" content="%SITE_URL%/" />
+		<meta property="og:title" content="%SITE_TITLE%" />
+		<meta property="og:description" content="%SITE_DESCRIPTION%" />
+		<meta property="og:image" content="%SITE_URL%/og.png" />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="A forged ECDSA signature that verifies against Satoshi Nakamoto's genesis block key, marked valid but proving nothing." />
+		<meta property="article:published_time" content="%SITE_PUBLISHED%" />
+		<meta property="article:modified_time" content="%SITE_UPDATED%" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="%SITE_TITLE%" />
+		<meta name="twitter:description" content="%SITE_DESCRIPTION%" />
+		<meta name="twitter:image" content="%SITE_URL%/og.png" />
+		<meta name="twitter:image:alt" content="A forged signature that verifies against Satoshi's genesis block key." />
+		<link rel="alternate" type="text/markdown" href="./index.md" title="This page as markdown" />
+		<link rel="alternate" type="text/plain" href="./llms.txt" title="llms.txt" />
+		<link rel="sitemap" type="application/xml" href="./sitemap.xml" />
+		<link rel="manifest" href="./site.webmanifest" />
+		<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+		<link rel="author" href="./humans.txt" />
+		<!-- @jsonld -->
+		<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+		<script type="module" src="./src/main.js"></script>
+	</head>
+	<body>
+		<header class="lab-bar">
+			<div class="lab-wrap lab-bar-inner">
+				<a class="lab-brand" href="./">%SITE_NAME%</a>
+				<nav class="lab-bar-nav" aria-label="Sections">
+					<a href="#inspector">Check a claim</a>
+					<a href="#faq">FAQ</a>
+					<a href="%SITE_REPO%" rel="noopener">Source</a>
+				</nav>
+			</div>
+		</header>
+
+		<main class="lab">
+			<!-- The bench: the forgery runs on load, so the first screen is the result. -->
+			<section class="lab-hero" aria-labelledby="lab-title">
+				<div class="lab-wrap">
+					<p class="lab-kicker">Forge Satoshi&rsquo;s genesis block signature &middot; runs in your browser</p>
+					<h1 class="lab-title" id="lab-title">This signature verifies against Satoshi's genesis block key.<br /><span>Nobody used his private key to make it.</span></h1>
+					<p class="lab-lede">
+						If someone shows you a public key, a signature and a hash, and asks you to accept that as proof, this
+						page makes the same kind of proof for any key in one click. It shows what was forged, why the check
+						still passes, and what a real proof needs instead.
+					</p>
+
+					<div class="lab-controls" role="group" aria-label="Forgery settings">
+						<label class="lab-field">
+							<span class="lab-label">Public key</span>
+							<select id="lab-key" class="lab-input"></select>
+						</label>
+						<fieldset class="lab-seg" aria-label="Construction">
+							<legend class="lab-label">Construction</legend>
+							<label><input type="radio" name="lab-method" value="two-scalar" checked /><span>Two scalars</span></label>
+							<label><input type="radio" name="lab-method" value="one-scalar" /><span>One scalar</span></label>
+						</fieldset>
+						<button type="button" id="lab-forge" class="lab-btn lab-btn-primary">Forge another <kbd>F</kbd></button>
+					</div>
+					<label class="lab-field lab-custom" id="lab-custom-wrap" hidden>
+						<span class="lab-label">Your public key (hex), then Enter</span>
+						<input id="lab-custom" class="lab-input" type="text" spellcheck="false" autocomplete="off" placeholder="04... or 02... / 03..." />
+					</label>
+					<p class="lab-keynote" id="lab-keynote"></p>
+
+					<div class="lab-bench">
+						<article class="lab-exhibit" aria-labelledby="lab-exhibit-h">
+							<header class="lab-exhibit-head">
+								<h2 id="lab-exhibit-h">Exhibit A</h2>
+								<span class="lab-tag" id="lab-method-tag"></span>
+							</header>
+							<dl class="lab-vals" id="lab-vals" aria-live="polite">
+								<div><dt>Public key</dt><dd id="lab-v-pub"></dd></div>
+								<div><dt>r</dt><dd id="lab-v-r"></dd></div>
+								<div><dt>s</dt><dd id="lab-v-s"></dd></div>
+								<div><dt>Hash z</dt><dd id="lab-v-z"></dd></div>
+								<div><dt>DER</dt><dd id="lab-v-der"></dd></div>
+								<div><dt>Message</dt><dd class="lab-unknown">None. Nobody knows a message that hashes to z, the forger included.</dd></div>
+							</dl>
+							<div class="lab-copyrow">
+								<button type="button" class="lab-btn lab-btn-ghost" data-copy="sig">Copy r||s</button>
+								<button type="button" class="lab-btn lab-btn-ghost" data-copy="der">Copy DER</button>
+								<button type="button" class="lab-btn lab-btn-ghost" data-copy="z">Copy z</button>
+								<button type="button" class="lab-btn lab-btn-ghost" id="lab-to-inspector">Check it in the inspector</button>
+							</div>
+						</article>
+
+						<div class="lab-verdicts">
+							<article class="lab-verdict" data-state="warn" aria-labelledby="lab-va-h">
+								<p class="lab-stamp" aria-hidden="true">Valid</p>
+								<h3 id="lab-va-h">Verifier given only the hash</h3>
+								<p class="lab-verdict-sum">Checks <code>(r, s)</code> against <code>z</code>. Passes.</p>
+								<ul class="lab-math" id="lab-va-math"></ul>
+							</article>
+							<article class="lab-verdict" data-state="danger" aria-labelledby="lab-vb-h">
+								<p class="lab-stamp" aria-hidden="true">Rejected</p>
+								<h3 id="lab-vb-h">Verifier given a real message</h3>
+								<label class="lab-field lab-field-tight">
+									<span class="lab-label">Message the forger claims</span>
+									<input id="lab-claim" class="lab-input" type="text" value="I am Satoshi Nakamoto" spellcheck="false" />
+								</label>
+								<ul class="lab-math" id="lab-vb-math"></ul>
+							</article>
+						</div>
+					</div>
+					<p class="lab-proof-line" id="lab-proof-line"></p>
+				</div>
+			</section>
+
+			<!-- Step-by-step: the same numbers as the bench, explained. -->
+			<section class="lab-section" aria-labelledby="lab-how-h">
+				<div class="lab-wrap">
+					<h2 class="lab-h2" id="lab-how-h">How the forgery works</h2>
+					<p class="lab-p">
+						ECDSA verification takes a hash <code>z</code>, not a message. The verifier computes
+						<code>u1 = z/s</code> and <code>u2 = r/s</code>, then checks whether the x-coordinate of
+						<code>u1&middot;G + u2&middot;P</code> equals <code>r</code>. A forger who may choose <code>z</code> works
+						backwards from that equation. The values below are from Exhibit A.
+					</p>
+					<ol class="lab-steps" id="lab-steps"></ol>
+					<p class="lab-p lab-note">
+						The catch for the forger: <code>z</code> comes out of the arithmetic at the end. Hitting a chosen value,
+						such as the hash of a real sentence, or of a transaction, would mean finding a message whose SHA-256 is a
+						number the forger cannot choose. That is a preimage attack on SHA-256, and nobody can do it.
+					</p>
+				</div>
+			</section>
+
+			<!-- The three ways fake proof gets made. -->
+			<section class="lab-section lab-section-alt" aria-labelledby="lab-three-h">
+				<div class="lab-wrap">
+					<h2 class="lab-h2" id="lab-three-h">Three ways fake proof gets made</h2>
+					<p class="lab-p">Each one shows a signature that really does verify against the key it names, and proves nothing.</p>
+
+					<div class="lab-cases">
+						<article class="lab-case" aria-labelledby="lab-c1-h">
+							<p class="lab-case-n">1</p>
+							<h3 id="lab-c1-h">Forged over a bare hash</h3>
+							<p>Exhibit A above. It verifies, but there is no message behind <code>z</code>. Anyone can make one for any public key, in milliseconds.</p>
+							<p class="lab-case-tell"><strong>How to spot it:</strong> the claimant offers a hash instead of the message, or the "message" cannot be shown to hash to <code>z</code>.</p>
+						</article>
+
+						<article class="lab-case" aria-labelledby="lab-c2-h">
+							<p class="lab-case-n">2</p>
+							<h3 id="lab-c2-h">Replayed from the chain</h3>
+							<p>
+								Every coin Satoshi spent put a genuine signature on the public chain. The one below comes from
+								block 170: the payment of 10 BTC to Hal Finney on 12 January 2009. It is real, and it signs that
+								payment, not anything said today.
+							</p>
+							<dl class="lab-vals lab-vals-compact" id="lab-replay"></dl>
+							<div class="lab-copyrow">
+								<button type="button" class="lab-btn lab-btn-ghost" id="lab-replay-load">Check it in the inspector</button>
+							</div>
+							<p class="lab-case-tell"><strong>How to spot it:</strong> search the chain for the <code>r</code> value. The inspector below does this for you.</p>
+						</article>
+
+						<article class="lab-case" aria-labelledby="lab-c3-h">
+							<p class="lab-case-n">3</p>
+							<h3 id="lab-c3-h">The SIGHASH_SINGLE bug</h3>
+							<p>
+								Bitcoin's original signature hash had a quirk. With the <code>SIGHASH_SINGLE</code> flag on an input
+								that has no matching output, it skipped hashing and returned the number 1. A signature over that
+								constant fits every transaction that hits the same case. The demo below uses a throwaway key and
+								made-up coins. Nothing touches a real chain.
+							</p>
+							<button type="button" id="lab-single-run" class="lab-btn">Run with a new key</button>
+							<div class="lab-single" id="lab-single" aria-live="polite"></div>
+							<p class="lab-case-tell">
+								<strong>How to spot it:</strong> the digest is <code>0x01</code> followed by 31 zero bytes. Segwit inputs
+								(<a href="https://github.com/bitcoin/bips/blob/master/bip-0143.mediawiki" rel="noopener">BIP143</a>)
+								hash every case properly and cannot hit this.
+							</p>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<!-- Claim inspector: paste what someone posted, get the verdict. -->
+			<section class="lab-section" id="inspector" aria-labelledby="lab-insp-h">
+				<div class="lab-wrap">
+					<h2 class="lab-h2" id="lab-insp-h">Check a claim yourself</h2>
+					<p class="lab-p">
+						Paste the public key and signature you were shown. If you also have the message, choose the message
+						option. The inspector says which of the cases above it is, or confirms that it is a genuine signature
+						over that exact message.
+					</p>
+					<form class="lab-inspector" id="lab-inspector" novalidate>
+						<label class="lab-field">
+							<span class="lab-label">Public key (hex)</span>
+							<input id="lab-i-pub" class="lab-input" type="text" spellcheck="false" autocomplete="off" placeholder="04... or 02... / 03..." required />
+						</label>
+						<label class="lab-field">
+							<span class="lab-label">Signature</span>
+							<textarea id="lab-i-sig" class="lab-input" rows="3" spellcheck="false" placeholder="r||s as 128 hex characters, DER hex, or base64 from signmessage" required></textarea>
+						</label>
+						<fieldset class="lab-seg" aria-label="What else you were given">
+							<legend class="lab-label">You were also given</legend>
+							<label><input type="radio" name="lab-i-mode" value="message" checked /><span>A message</span></label>
+							<label><input type="radio" name="lab-i-mode" value="hash" /><span>Only a hash</span></label>
+						</fieldset>
+						<label class="lab-field" id="lab-i-msg-wrap">
+							<span class="lab-label">Message, exactly as signed</span>
+							<textarea id="lab-i-msg" class="lab-input" rows="2" spellcheck="false" placeholder="The full text, character for character"></textarea>
+						</label>
+						<label class="lab-field" id="lab-i-hash-wrap" hidden>
+							<span class="lab-label">Hash z (64 hex characters)</span>
+							<input id="lab-i-hash" class="lab-input" type="text" spellcheck="false" autocomplete="off" placeholder="0x..." />
+						</label>
+						<div class="lab-copyrow">
+							<button type="submit" class="lab-btn lab-btn-primary">Check</button>
+							<button type="button" class="lab-btn lab-btn-ghost" id="lab-i-clear">Clear</button>
+						</div>
+					</form>
+					<div class="lab-result" id="lab-result" role="status" aria-live="polite" data-state="idle">
+						<p class="lab-result-title">Nothing checked yet</p>
+						<p class="lab-result-body">Paste a claim above, or load Exhibit A or the block 170 signature with the buttons in the sections above.</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- Solana: the same move against Ed25519. -->
+			<section class="lab-section lab-section-alt" aria-labelledby="lab-sol-h">
+				<div class="lab-wrap">
+					<h2 class="lab-h2" id="lab-sol-h">Why the trick fails on Solana</h2>
+					<p class="lab-p">
+						Solana addresses are Ed25519 public keys. An Ed25519 verifier never accepts a hash from outside. It
+						takes the message itself and computes <code>k = SHA-512(R || A || M)</code> from the signature's own
+						<code>R</code>. A forger can still pick <code>s</code> and <code>k</code> and set
+						<code>R = s&middot;B - k&middot;A</code>, but then the verifier hashes that <code>R</code> and gets a
+						different <code>k</code>. Choosing <code>R</code> first and hoping for the right <code>k</code> is a
+						guess against a 2<sup>252</sup> space.
+					</p>
+					<form class="lab-sol" id="lab-sol" novalidate>
+						<label class="lab-field">
+							<span class="lab-label">Solana address</span>
+							<input id="lab-s-addr" class="lab-input" type="text" spellcheck="false" autocomplete="off" required />
+						</label>
+						<label class="lab-field">
+							<span class="lab-label">Message to forge</span>
+							<input id="lab-s-msg" class="lab-input" type="text" spellcheck="false" value="I control this address" />
+						</label>
+						<div class="lab-copyrow">
+							<button type="submit" class="lab-btn lab-btn-primary">Try the forgery</button>
+						</div>
+					</form>
+					<div class="lab-result" id="lab-s-result" role="status" aria-live="polite" data-state="idle">
+						<p class="lab-result-title">Ready</p>
+						<p class="lab-result-body">The address starts on the SPL Token program id. Any Solana address works.</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- What real proof is. -->
+			<section class="lab-section" aria-labelledby="lab-real-h">
+				<div class="lab-wrap">
+					<h2 class="lab-h2" id="lab-real-h">What real proof looks like</h2>
+					<ul class="lab-real">
+						<li>
+							<h3>A message chosen by someone else</h3>
+							<p>
+								A challenger picks fresh text, for example today's date and a newspaper headline. The key holder signs it
+								with standard tooling (<code>signmessage</code> in Bitcoin Core) and publishes the full text and the
+								signature. Anyone checks it with <code>verifymessage</code>. Nothing is taken on trust, and no hash is
+								handed over in place of the message.
+							</p>
+						</li>
+						<li>
+							<h3>Coins that move</h3>
+							<p>
+								The block 1 coinbase has never been spent. Moving it in a transaction that also commits to a public
+								statement would be undeniable, because the network itself checks that signature against a hash it
+								computes.
+							</p>
+						</li>
+						<li>
+							<h3>Even then, only the key is proven</h3>
+							<p>A valid signature shows control of a private key today. It says nothing about who generated that key in 2009.</p>
+						</li>
+					</ul>
+				</div>
+			</section>
+
+			<!-- Questions people ask; the same text feeds the FAQPage JSON-LD. -->
+			<section class="lab-section lab-section-alt" id="faq" aria-labelledby="lab-faq-h">
+				<div class="lab-wrap">
+					<h2 class="lab-h2" id="lab-faq-h">Frequently asked questions</h2>
+					<div class="lab-faq">
+<!-- @faq -->
+					</div>
+				</div>
+			</section>
+
+			<section class="lab-section lab-credits" aria-labelledby="lab-cred-h">
+				<div class="lab-wrap">
+					<h2 class="lab-h3" id="lab-cred-h">Sources and credits</h2>
+					<ul>
+<!-- @sources -->
+					</ul>
+					<p class="lab-p lab-note">
+						Every verdict is checked by the @noble/curves verifier as well as by the step-by-step math shown here. Chain
+						data is embedded in the page from blocks 0, 1, 9 and 170. Nothing you type leaves your browser.
+						Source: <a href="%SITE_REPO%" rel="noopener">%SITE_REPO_LABEL%</a>.
+						For AI assistants: <a href="./llms.txt">llms.txt</a>, <a href="./llms-full.txt">llms-full.txt</a> and
+						<a href="./index.md">this page as markdown</a>.
+					</p>
+				</div>
+			</section>
+		</main>
+
+		<footer class="lab-foot">
+			<div class="lab-wrap lab-foot-inner">
+				<p>%SITE_NAME% is open source under the <a href="%SITE_REPO%/blob/main/LICENSE" rel="noopener">Apache 2.0 license</a>. Updated <time datetime="%SITE_UPDATED%">%SITE_UPDATED%</time>.</p>
+			</div>
+		</footer>
+	</body>
+</html>

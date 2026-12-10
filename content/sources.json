@@ -1,0 +1,27 @@
+[
+	{
+		"name": "David Burkett's gist",
+		"url": "https://gist.github.com/DavidBurkett/48e28469401526c25d715be3e29b6c14",
+		"note": "the forgery verified with an unmodified library verifier."
+	},
+	{
+		"name": "Adam Gibson's gist",
+		"url": "https://gist.github.com/AdamISZ/8dacbbab7525af07c0ca3f12e2262c72",
+		"note": "the one-scalar construction and DER output."
+	},
+	{
+		"name": "WIZSEC",
+		"url": "https://blog.wizsec.jp/2023/07/ppap2.html",
+		"note": "how fake signature proofs have been presented in practice."
+	},
+	{
+		"name": "BIP143",
+		"url": "https://github.com/bitcoin/bips/blob/master/bip-0143.mediawiki",
+		"note": "the segwit signature hash that retired the SIGHASH_SINGLE quirk."
+	},
+	{
+		"name": "@noble/curves",
+		"url": "https://github.com/paulmillr/noble-curves",
+		"note": "the elliptic-curve implementation behind every verdict."
+	}
+]

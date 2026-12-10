@@ -1,0 +1,29 @@
+{
+	"name": "Forge Satoshi Genesis Signature",
+	"shortName": "Satoshi Signature",
+	"title": "Forge Satoshi's Genesis Block Signature (and Why It Proves Nothing)",
+	"description": "Forge an ECDSA signature that verifies against Satoshi Nakamoto's genesis block key in one click, without the private key. See why it proves nothing and check any claim.",
+	"summary": "A free, in-browser cryptography lab. It forges an ECDSA signature that verifies against Satoshi Nakamoto's genesis block public key without the private key, explains why such a signature proves nothing, demonstrates signature replay (block 170) and the SIGHASH_SINGLE bug, contrasts Ed25519 on Solana, and includes a claim checker for any 'proof I am Satoshi' signature.",
+	"url": "https://forge-satoshi-genesis-signature.nirholas.workers.dev",
+	"repo": "https://github.com/nirholas/forge-satoshi-genesis-signature",
+	"author": "nirholas",
+	"authorUrl": "https://github.com/nirholas",
+	"published": "2026-12-10",
+	"updated": "2026-12-10",
+	"indexNowKey": "23343e4b254646485e353a679a5e74bc",
+	"keywords": [
+		"forge Satoshi signature",
+		"Satoshi Nakamoto genesis block",
+		"genesis block public key",
+		"fake Satoshi proof",
+		"ECDSA signature forgery",
+		"existential forgery",
+		"secp256k1",
+		"verify Satoshi signature",
+		"block 170 signature",
+		"SIGHASH_SINGLE bug",
+		"Bitcoin signed message",
+		"Ed25519",
+		"cryptography education"
+	]
+}

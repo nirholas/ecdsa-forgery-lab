@@ -1,0 +1,38 @@
+[
+	{
+		"q": "Can someone forge a signature with Satoshi Nakamoto's genesis block key?",
+		"a": "Yes, in a narrow sense. ECDSA verification takes a hash z, not a message. Anyone allowed to choose z can produce a triple (r, s, z) that verifies against any public key, including Satoshi's genesis block key, without the private key. This page does it in one click. The forged signature has no message behind it, because nobody can find a message whose SHA-256 hash equals that z, so it proves nothing."
+	},
+	{
+		"q": "Does a valid signature against Satoshi's public key prove someone is Satoshi?",
+		"a": "Only if it signs a full message that someone else chose and the signer could not have predicted, such as today's date and a news headline, and it verifies with standard tooling like Bitcoin Core's verifymessage. A signature shown with only a hash, a signature copied from the blockchain, or one that verifies over the SIGHASH_SINGLE constant proves nothing. Even a genuine signature only shows control of the key today, not who created it in 2009."
+	},
+	{
+		"q": "What is Satoshi's genesis block public key?",
+		"a": "The genesis block (block 0, mined 3 January 2009) pays its 50 BTC coinbase to the uncompressed secp256k1 public key 04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f. Those coins can never be spent, because the genesis coinbase was never added to Bitcoin's set of spendable outputs."
+	},
+	{
+		"q": "How do I check a claimed Satoshi signature?",
+		"a": "Ask for the public key or address, the signature, and the full message exactly as signed. Verify it with Bitcoin Core's verifymessage or with the claim checker on this page. Reject the claim if only a hash is offered instead of a message, if the signature already appears on chain, or if it verifies only over the SIGHASH_SINGLE constant 1."
+	},
+	{
+		"q": "What is the block 170 signature?",
+		"a": "Block 170 (12 January 2009) holds the first Bitcoin transaction between two people: 10 BTC from the block 9 coinbase to Hal Finney. Its input carries a genuine signature made with the block 9 key. Because it is public, anyone can copy it and show that it verifies, but it signs that one payment and nothing else."
+	},
+	{
+		"q": "What is the SIGHASH_SINGLE bug?",
+		"a": "In Bitcoin's original SignatureHash function, signing an input with SIGHASH_SINGLE when the transaction has no output at the same index returns the constant 1 instead of a real hash. A signature over that constant is valid for every transaction that hits the same case. Segwit inputs, which use the BIP143 signature hash, cannot hit it."
+	},
+	{
+		"q": "Can the same forgery be done against a Solana address?",
+		"a": "No. Solana addresses are Ed25519 public keys, and an Ed25519 verifier computes k = SHA-512(R || A || M) from the message itself, so the forger never gets to choose the hash. Off-curve program-derived addresses have no private key at all, and small-order points such as the System Program id are not keys."
+	},
+	{
+		"q": "Does this mean Bitcoin's signatures are broken?",
+		"a": "No. Bitcoin nodes always compute the signed hash from the transaction themselves, so a forger cannot choose it. The forgery only fools a person or a program that accepts a bare hash as proof."
+	},
+	{
+		"q": "Is it safe to paste keys and signatures into this page?",
+		"a": "Yes. Everything runs in your browser, the chain data is embedded in the page, and nothing you type is sent anywhere. Public keys and signatures are public data. Never paste a private key or seed phrase into any website."
+	}
+]
