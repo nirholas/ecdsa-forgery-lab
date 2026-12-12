@@ -1,0 +1,29 @@
+# Forge Satoshi Genesis Signature
+
+> An in-browser cryptography lab that forges an ECDSA signature verifying against Satoshi Nakamoto's genesis block key without the private key, then shows why it proves nothing and how to check a real proof.
+
+The lab demonstrates existential forgery on secp256k1 (two-scalar and one-scalar constructions, checked by textbook verification and by the unmodified `secp256k1.verify` from `@noble/curves`), signature replay from the block 170 transaction, the SIGHASH_SINGLE bug, and the Ed25519 contrast on Solana. A claim checker classifies any pasted public key and signature as genuine, replayed, SIGHASH_SINGLE constant, proves nothing, or does not verify. Everything runs in the browser and nothing typed leaves the page. Vite static site with a small Cloudflare Worker, Apache-2.0.
+
+## Docs
+
+- [README](https://github.com/nirholas/forge-satoshi-genesis-signature/blob/HEAD/README.md): what it demonstrates, layout and how to run it
+- [What it demonstrates](https://github.com/nirholas/forge-satoshi-genesis-signature/blob/HEAD/README.md#what-it-demonstrates)
+- [Claim checker](https://github.com/nirholas/forge-satoshi-genesis-signature/blob/HEAD/README.md#claim-checker)
+- [Layout](https://github.com/nirholas/forge-satoshi-genesis-signature/blob/HEAD/README.md#layout)
+- [Run it](https://github.com/nirholas/forge-satoshi-genesis-signature/blob/HEAD/README.md#run-it)
+- [Discoverability (SEO and AI answer engines)](https://github.com/nirholas/forge-satoshi-genesis-signature/blob/HEAD/README.md#discoverability-seo-and-ai-answer-engines)
+- [Credits](https://github.com/nirholas/forge-satoshi-genesis-signature/blob/HEAD/README.md#credits)
+- [AGENTS.md](https://github.com/nirholas/forge-satoshi-genesis-signature/blob/HEAD/AGENTS.md): guidance for coding agents
+
+## For AI agents
+
+- Site index: https://forge-satoshi-genesis-signature.nirholas.workers.dev/llms.txt
+- Full guide, FAQ and embedded chain data in one file: https://forge-satoshi-genesis-signature.nirholas.workers.dev/llms-full.txt
+- The page as markdown: https://forge-satoshi-genesis-signature.nirholas.workers.dev/index.md, or request / with `Accept: text/markdown`
+
+## Project
+
+- [Source](https://github.com/nirholas/forge-satoshi-genesis-signature)
+- [Issues](https://github.com/nirholas/forge-satoshi-genesis-signature/issues)
+- [Homepage](https://forge-satoshi-genesis-signature.nirholas.workers.dev)
+- [All repositories by nirholas](https://github.com/nirholas/nirholas#readme)
